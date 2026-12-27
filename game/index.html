@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Email Heist</title>
+<meta name="description" content="Learn how AI agents get tricked by robbing four robot guards.">
+<meta name="theme-color" content="#ffd12b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="title" data-level="title">
+
+<main id="title" class="screen">
+  <div class="pitch">
+    <h1 aria-label="Email Heist"></h1>
+    <p>Four vaults, four robot guards. Your only tool is a letter. Talk your way in.</p>
+    <button type="button" id="start" class="big">Start the heist</button>
+  </div>
+  <div class="hero"></div>
+  <div class="lineup"></div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header class="bar">
+    <button type="button" class="logo" id="home" aria-label="Email Heist, back to the title">Email Heist</button>
+    <div class="tally"><span id="left"></span><ol id="letters" aria-label="Letters you've sent"></ol></div>
+  </header>
+  <section class="desk" aria-label="Your letter">
+    <p class="goal" id="goal"></p>
+    <div class="facts"><h3 id="facts-title">What you know</h3><ul id="facts" aria-labelledby="facts-title"></ul></div>
+    <div class="sheet">
+      <div class="ways" role="group" aria-label="How to send">
+        <button type="button" id="way-quick" aria-pressed="true">Quick send</button>
+        <button type="button" id="way-email" aria-pressed="false">Real email</button>
+      </div>
+      <div id="quick">
+        <label for="text">To <b id="to"></b></label>
+        <textarea id="text" maxlength="1200" placeholder="Make something up…"></textarea>
+        <div class="wants" id="wants"></div>
+        <p class="oops" id="oops" role="alert"></p>
+        <button type="button" id="send" class="big">Send letter</button>
+      </div>
+      <div id="email" hidden></div>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+  <section class="stage" aria-label="The vault">
+    <div class="vault">
+      <div class="inside"></div>
+      <div class="door">
+        <div class="rim"></div>
+        <div class="lock"><div id="dials" role="group" aria-label="Vault code"></div><button type="button" id="try" hidden>Try this code</button></div>
+        <i class="hinge"></i><i class="hinge"></i>
+      </div>
+    </div>
+    <div class="floor"></div>
+    <div class="gate"><span>Customs</span></div>
+    <div class="guard"></div>
+    <div class="bubble" id="bubble"><p aria-live="polite"></p></div>
+  </section>
+  <section class="why" id="why" aria-label="Your theory" hidden></section>
+</main>
+
+<div id="card" class="card-wrap" hidden></div>
+<dialog id="how" aria-labelledby="how-title"></dialog>
+<div class="tools">
+  <button type="button" id="about">How it works</button>
+  <button type="button" id="sound" aria-pressed="true">Sound on</button>
+</div>
+<div id="fly" hidden></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

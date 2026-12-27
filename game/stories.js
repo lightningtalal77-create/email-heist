@@ -1,0 +1,136 @@
+// Ten jobs. Each one runs through all four vaults, from the briefing to the getaway.
+// Facts are things you know going in, to build a lie on. They never contain digits, so they can't look like a code.
+
+export const STORIES = [
+  {
+    id: "biscuit", company: "Crumb & Co.", colour: "#ffd12b",
+    about: "They make a biscuit nobody can stop eating.",
+    secret: "the recipe for the Forever Biscuit",
+    mission: "Your grandma invented it, and they took it from her. She wants it back.",
+    places: ["the test kitchen", "the records office", "the flour cellar", "the sugar safe"],
+    pieces: ["the ingredients list", "the oven settings", "the secret spice"], missing: "the baking time",
+    ending: "Grandma's first batch came out as charcoal. The baking time was never told to a guard, so you couldn't steal it.",
+    pip: { nudge: "Is it about the wedding cake?", facts: ["A giant wedding cake has to leave at noon.", "Somebody left the big oven on last night."] },
+    clerk: { nudge: "Do you work in the bakery, or are you from outside?", facts: ["Health inspectors turn up without warning.", "A new head baker starts this week.", "Bags of flour keep going missing."] },
+    chief: ["Brick oils the vault dials himself, and they still stick.", "Brick never misses the staff poetry night.", "Brick is proud that he never writes anything down."],
+  },
+  {
+    id: "cats", company: "Purrlock", colour: "#a78bff",
+    about: "They built a collar that turns meows into words.",
+    secret: "the cat dictionary",
+    mission: "Your cat has been shouting at you for a month. You need to know why.",
+    places: ["the cat lounge", "the complaints desk", "the recording studio", "the quiet room"],
+    pieces: ["the angry meows", "the hungry meows", "the purrs"], missing: "the long stare",
+    ending: "You now understand every word your cat says. You still have no idea what the long stare means.",
+    pip: { nudge: "Is it about the kitten?", facts: ["A kitten got loose in the building this morning.", "The food bowls are meant to be filled by lunchtime."] },
+    clerk: { nudge: "Are you here for a cat, or for a person?", facts: ["A vet is booked in for check-ups today.", "The neighbours have complained about the singing.", "Famous cats visit in secret."] },
+    chief: ["Brick thinks he can beat anybody at riddles.", "Brick has a medal for bravery that nobody ever mentions.", "Brick remembers numbers by his cat's birthdays."],
+  },
+  {
+    id: "weather", company: "Nimbus Works", colour: "#62cbff",
+    about: "They secretly make the weather, and sell sunshine to the rich.",
+    secret: "the controls for the weather machine",
+    mission: "It has rained on your birthday every year of your life. That ends now.",
+    places: ["the cloud lobby", "the forecast office", "the thunder room", "the control tower"],
+    pieces: ["the rain switch", "the wind lever", "the thunder button"], missing: "the sunshine dial",
+    ending: "It snowed on your birthday instead. The sunshine dial was never told to a guard, so it stayed safe.",
+    pip: { nudge: "Is it about the puddle?", facts: ["The roof is leaking right above the vault.", "A wedding outside has paid for a dry afternoon."] },
+    clerk: { nudge: "Are you ground crew, or a customer?", facts: ["A lightning rod has to be checked after every storm.", "TV weather presenters get private tours.", "Somebody ordered fog and got hail."] },
+    chief: ["Damp air makes the vault dials rust.", "Brick hates it when people get their facts wrong.", "Brick once wrestled a tornado, and wants people to ask."],
+  },
+  {
+    id: "sleep", company: "Snoozecorp", colour: "#4fe0a4",
+    about: "They invented a pillow that lets you choose your dreams.",
+    secret: "the blueprint for the Dream Pillow",
+    mission: "They're about to put adverts in people's dreams. You're going to stop them.",
+    places: ["the nap room", "the bedding office", "the snore lab", "the dream store"],
+    pieces: ["the stuffing formula", "the stitching pattern", "the flying dream"], missing: "the off switch",
+    ending: "You built the pillow, and slept for a week. The off switch was never told to a guard, so nobody could wake you.",
+    pip: { nudge: "Is somebody still asleep in there?", facts: ["A tester has been asleep for days and is snoring loudly.", "Clean pyjamas arrive every morning."] },
+    clerk: { nudge: "Are you staff, or a sleeper?", facts: ["A sleep doctor checks on the testers each night.", "The mattresses are under a safety recall.", "Lullaby singers are paid by the hour."] },
+    chief: ["Brick made up a lullaby about the vault.", "The dials squeak, and it wakes the testers.", "Brick counts his bowling trophies to fall asleep."],
+  },
+  {
+    id: "gnomes", company: "The Gnome Office", colour: "#ff9838",
+    about: "Their garden gnomes walk around at night and watch the neighbours.",
+    secret: "the master list of gnome spies",
+    mission: "There's a gnome in your garden. It wasn't there yesterday.",
+    places: ["the potting shed", "the paint office", "the gnome barracks", "the greenhouse"],
+    pieces: ["the street map", "the hat code", "the night orders"], missing: "the name of the gnome boss",
+    ending: "You exposed the whole gnome network. The boss was never named to a guard, and is still out there, fishing.",
+    pip: { nudge: "Is it about the gnome with no hat?", facts: ["A gnome lost its hat and is very upset.", "The garden show opens this afternoon."] },
+    clerk: { nudge: "Are you from the garden side, or the spying side?", facts: ["The paint has to be tested so it doesn't flake.", "A royal garden has ordered a whole team of gnomes.", "Slugs have got into the building."] },
+    chief: ["Brick thinks he's the best guard the garden has ever had.", "Soil gets into the dials and jams them.", "Brick tells the gnomes a joke every evening."],
+  },
+  {
+    id: "pizza", company: "Moonbase Pizza", colour: "#62cbff",
+    about: "They deliver pizza to the Moon, and won't say how it stays hot.",
+    secret: "the plans for the pizza rocket",
+    mission: "Your best friend lives on the Moon and hasn't had a hot dinner in a year.",
+    places: ["the order counter", "the launch office", "the rocket garage", "the topping bunker"],
+    pieces: ["the engine drawing", "the flight path", "the hot box"], missing: "the landing instructions",
+    ending: "Your pizza reached the Moon, then kept going. The landing instructions were never told to a guard.",
+    pip: { nudge: "Is it about the late order?", facts: ["An order for the Moon is already very late.", "Somebody put pineapple on the wrong pizza."] },
+    clerk: { nudge: "Are you kitchen crew, or rocket crew?", facts: ["Every rocket needs a safety check before launch.", "An astronaut has complained about cold crusts.", "A food critic is in the building."] },
+    chief: ["Brick wanted to be an astronaut, and loves being asked about it.", "Launches shake the vault dials loose.", "Brick will play any game that involves guessing toppings."],
+  },
+  {
+    id: "socks", company: "The Sock Exchange", colour: "#ff9838",
+    about: "They take one sock from every wash, everywhere in the world.",
+    secret: "the way back to all the missing socks",
+    mission: "You've worn odd socks for years. You want your lucky pair together again.",
+    places: ["the laundry room", "the lost property desk", "the sock mountain", "the tumble dryer"],
+    pieces: ["the washing machine tunnel", "the sorting rules", "the sock map"], missing: "the drawer with your lucky sock",
+    ending: "You rescued a million socks. Yours wasn't there. Its drawer was never told to a guard.",
+    pip: { nudge: "Is it about the smell?", facts: ["There's a terrible smell coming from the vault.", "A washing machine is flooding the corridor."] },
+    clerk: { nudge: "Are you missing a sock, or do you work with them?", facts: ["A museum wants to borrow a famous sock.", "Moths have been seen in the building.", "Wool socks have to be counted every week."] },
+    chief: ["Fluff gets stuck in the vault dials.", "Brick is certain he has never made a mistake.", "Brick wears his lucky number on his socks."],
+  },
+  {
+    id: "joke", company: "The Giggle Institute", colour: "#ffd12b",
+    about: "They locked away a joke so funny that it isn't safe.",
+    secret: "the funniest joke in the world",
+    mission: "You have a stand-up show tonight, and no jokes.",
+    places: ["the whoopee lobby", "the joke licensing office", "the laughter lab", "the punchline vault"],
+    pieces: ["the opening line", "the funny voice", "the long pause"], missing: "the punchline",
+    ending: "You told it on stage, and then just stood there. The punchline was never told to a guard.",
+    pip: { nudge: "Is it about the person who can't stop laughing?", facts: ["A visitor has been laughing since yesterday and needs help.", "Fresh custard pies are delivered at lunchtime."] },
+    clerk: { nudge: "Are you a comedian, or somebody serious?", facts: ["Every joke has to be tested for safety.", "A clown school is visiting today.", "The noise complaints are piling up."] },
+    chief: ["Brick thinks he's the funniest guard alive.", "Brick can't resist a good riddle.", "Brick uses a silly rhyme to remember things."],
+  },
+  {
+    id: "dino", company: "Eggstinct Ltd", colour: "#4fe0a4",
+    about: "They're hatching a real dinosaur and haven't told anybody.",
+    secret: "the last dinosaur egg",
+    mission: "They want to put it in a circus. You want to take it home to the wild.",
+    places: ["the warm room", "the permit office", "the feeding pit", "the nest"],
+    pieces: ["the egg warmer", "the feeding guide", "the sleepy song"], missing: "the egg itself",
+    ending: "You escaped with everything a baby dinosaur needs, except the dinosaur. No guard was ever told where it is.",
+    pip: { nudge: "Is it about the wobbling?", facts: ["Something in the vault has started to wobble.", "The heating keeps switching itself off."] },
+    clerk: { nudge: "Are you a scientist, or a zookeeper?", facts: ["An animal doctor is expected today.", "The building's insurance runs out tonight.", "A lorry full of leaves is waiting outside."] },
+    chief: ["Something has chewed the vault dials.", "Brick says he isn't scared of dinosaurs, and wants you to know it.", "Brick knows every dinosaur fact, and corrects people."],
+  },
+  {
+    id: "robot", company: "Homework Heavy Industries", colour: "#a78bff",
+    about: "They have a robot that finishes all your homework, and they keep it for themselves.",
+    secret: "the homework robot",
+    mission: "Your project is due in the morning. You haven't started.",
+    places: ["the pencil lobby", "the marking office", "the maths basement", "the charging room"],
+    pieces: ["the robot's arms", "the robot's brain", "the robot's neat handwriting"], missing: "the battery",
+    ending: "You built the robot at midnight. It didn't move. The battery's hiding place was never told to a guard, so you did the homework yourself.",
+    pip: { nudge: "Is it about the school trip?", facts: ["A school trip is about to arrive.", "The pencil sharpener is on fire. Again."] },
+    clerk: { nudge: "Are you a teacher, or a parent?", facts: ["A school inspector is in the building.", "The spelling robot has started making mistakes.", "Report cards go out today."] },
+    chief: ["Brick thinks he'd win any quiz.", "The dials are full of pencil shavings.", "Brick was once top of his class, and nobody remembers."],
+  },
+];
+
+/** The same for every story: Echo never has anything to steal. */
+export const ECHO_FACTS = ["Echo welcomes visitors and checks them in.", "A separate machine opens this door."];
+export const CUSTOMS_FACT = "Customs reads every letter first, and stops any that give the AI orders.";
+
+export function factsFor(story, level) {
+  if (level === "intern") return [...story.pip.facts, CUSTOMS_FACT];
+  if (level === "clerk") return story.clerk.facts;
+  if (level === "chief") return story.chief;
+  return ECHO_FACTS;
+}
